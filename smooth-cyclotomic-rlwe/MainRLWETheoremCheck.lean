@@ -1,0 +1,49 @@
+import PrimeFiltration.SmoothTotientTheorem
+import PrimeFiltration.CertifiedRecovery
+import PrimeFiltration.RecoveryWrittenTheorem
+import PrimeFiltration.MainRLWETheorem
+
+-- Theorem 2 (Exact filtration)
+#check PrimeFiltration.smoothTotientFiltration_explicit
+#check PrimeFiltration.smoothTotientFiltration
+#check PrimeFiltration.smoothDegreeFiltration_explicit_within
+
+-- Fixed Theorem 3 & Remark 1 (with liveness)
+#check PrimeFiltration.certifiedRecovery
+#check PrimeFiltration.certifiedRecovery_degree
+#check PrimeFiltration.certifiedRecovery_originalSamples
+#check PrimeFiltration.certifiedRecovery_originalSamples_degree
+#check PrimeFiltration.certifiedRecovery_originalSamples_twoTrials
+#check PrimeFiltration.certifiedRecovery_originalSamples_twoTrials_degree
+
+-- Lemmas 19 & 20, Sample Probability, Corollary 2
+#check PrimeFiltration.scalarModuleIsolation
+#check PrimeFiltration.cyclotomic_subfield_small_integerBasis_complex
+#check PrimeFiltration.scalarPublicLattice_concentration
+#check PrimeFiltration.scalar_nonunit_prob_le
+#check PrimeFiltration.scalar_ratio_cond_uniform
+#check PrimeFiltration.corollary2_repetition_bound
+
+-- Main Theorem 1 & Corollary 3 (End-to-end RLWE recovery)
+#check PrimeFiltration.rlweScalarRecovery_theorem1
+#check PrimeFiltration.rlweScalarRecovery_theorem1_degree
+#check PrimeFiltration.rlweScalarRecovery_theorem1_polylog
+#check PrimeFiltration.rlweScalarCertified_corollary3
+#check PrimeFiltration.rlweScalarCertified_corollary3_degree
+
+-- Axiom checks (all must be strictly [propext, Classical.choice, Quot.sound])
+#print axioms PrimeFiltration.smoothTotientFiltration_explicit
+#print axioms PrimeFiltration.smoothDegreeFiltration_explicit_within
+#print axioms PrimeFiltration.certifiedRecovery
+#print axioms PrimeFiltration.certifiedRecovery_degree
+#print axioms PrimeFiltration.certifiedRecovery_originalSamples
+#print axioms PrimeFiltration.certifiedRecovery_originalSamples_degree
+#print axioms PrimeFiltration.certifiedRecovery_originalSamples_twoTrials
+#print axioms PrimeFiltration.certifiedRecovery_originalSamples_twoTrials_degree
+#print axioms PrimeFiltration.scalarModuleIsolation
+#print axioms PrimeFiltration.scalarPublicLattice_concentration
+#print axioms PrimeFiltration.rlweScalarRecovery_theorem1
+#print axioms PrimeFiltration.rlweScalarRecovery_theorem1_degree
+#print axioms PrimeFiltration.rlweScalarRecovery_theorem1_polylog
+#print axioms PrimeFiltration.rlweScalarCertified_corollary3
+#print axioms PrimeFiltration.rlweScalarCertified_corollary3_degree

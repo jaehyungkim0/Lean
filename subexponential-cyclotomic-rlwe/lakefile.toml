@@ -1,0 +1,14 @@
+name = "subexponential-filtration"
+version = "0.1.0"
+defaultTargets = ["SubexponentialFiltration"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[require]]
+name = "prime-filtration"
+path = "../smooth-cyclotomic-rlwe"
+
+[[lean_lib]]
+name = "SubexponentialFiltration"

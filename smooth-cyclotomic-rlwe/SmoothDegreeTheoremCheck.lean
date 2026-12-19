@@ -1,0 +1,17 @@
+import PrimeFiltration.SmoothTotientTheorem
+import PrimeFiltration.CertifiedRecovery
+import PrimeFiltration.RecoveryWrittenTheorem
+
+#check PrimeFiltration.writtenTowerExponents_degree_spec
+#check PrimeFiltration.hermitianFieldData_degree_dvd
+#check PrimeFiltration.smoothDegreeFiltration_explicit_within
+#check PrimeFiltration.certifiedRecovery_degree_trials
+#check PrimeFiltration.certifiedRecovery_degree
+#check PrimeFiltration.certifiedRecovery_originalSamples_degree
+
+#print axioms PrimeFiltration.writtenTowerExponents_degree_spec
+#print axioms PrimeFiltration.hermitianFieldData_degree_dvd
+#print axioms PrimeFiltration.smoothDegreeFiltration_explicit_within
+#print axioms PrimeFiltration.certifiedRecovery_degree_trials
+#print axioms PrimeFiltration.certifiedRecovery_degree
+#print axioms PrimeFiltration.certifiedRecovery_originalSamples_degree

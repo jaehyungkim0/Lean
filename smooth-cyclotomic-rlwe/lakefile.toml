@@ -1,0 +1,20 @@
+name = "prime-filtration"
+version = "0.1.0"
+defaultTargets = ["PrimeFiltration"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[require]]
+name = "lattices"
+git = "https://github.com/anthropics/formal-math.git"
+rev = "487d55985d80f85f6b749248c513ec43eae38336"
+subDir = "lattices"
+
+[[lean_lib]]
+name = "PrimeFiltration"
+
+[[require]]
+name = "linnikPort"
+path = "LinnikPort"

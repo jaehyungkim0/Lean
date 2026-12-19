@@ -1,0 +1,99 @@
+import PrimeFiltration.PeriodIntegralMetric
+import PrimeFiltration.PeriodTableauStateSpec
+
+namespace PrimeFiltration.OneField
+open QL QL.P01 QL.Shape Matrix Module NumberField
+open scoped MatrixOrder
+
+/-- An integral initial form, its trace majorant, and its bound, in the
+written tableau coordinates. The trace bound uses the tableau dimension. -/
+noncomputable def writtenInitialWeylMajorant {n d r : ℕ}
+    (T : Fin n → Fin n → Fin n → ℚ) (x : WrittenLattice n d) (ν : Shape d) (e : Fin r ≃ SST ν) :
+    Matrix (Fin r) (Fin r) (Fin n → ℚ) × Matrix (Fin r) (Fin r) (Fin n → ℚ) × ℚ :=
+  let H := writtenWeylMetric T x.2 ν e
+  let σ := (writtenIntegralMetricScale x : ℚ) ^ ν.size
+  let s := (r : ℚ) * σ
+  (σ • H, s • H, s)
+
+private theorem scaledWrittenForm_poly {Γ : Ctx} {n r : Γ.ι → ℕ} {s : Γ.ι → ℚ}
+    {H : ∀ i, Matrix (Fin (r i)) (Fin (r i)) (Fin (n i) → ℚ)}
+    (hn : PolyEnum Γ fun i => Fin (n i)) (hr : PolyEnum Γ fun i => Fin (r i))
+    (hs : Poly Γ s) (hH : Poly Γ H) :
+    Poly Γ fun i => s i • H i := by
+  apply Poly.lam hr
+  apply Poly.lam hr.weaken
+  apply Poly.lam hn.weaken.weaken
+  let Ω := ((Γ.all fun i => Fin (r i)).all fun p => Fin (r p.1)).all fun p => Fin (n p.1.1)
+  have a : Poly Ω fun p => p.1.1.2.1 := Poly.var.weaken.weaken
+  have b : Poly Ω fun p => p.1.2.1 := Poly.var.weaken
+  have k : Poly Ω fun p => p.2.1 := Poly.var
+  exact hs.weaken.weaken.weaken.rat_mul (((hH.weaken.weaken.weaken.app a).app b).app k)
+
+theorem writtenInitialWeylMajorant_poly {Γ : Ctx} {n d : Γ.ι → ℕ} {ν : ∀ i, Shape (d i)}
+    {T : ∀ i, Fin (n i) → Fin (n i) → Fin (n i) → ℚ}
+    {x : ∀ i, WrittenLattice (n i) (d i)}
+    (hn : PolyU Γ n) (hd : PolyU Γ d) (frame : Flags Γ ν) (hT : Poly Γ T) (hx : Poly Γ x) :
+    Poly Γ fun i => writtenInitialWeylMajorant (T i) (x i) (ν i) (Enumeration.equiv (SST (ν i))) := by
+  let hr := frame.enum.enumCard
+  have hSize : PolyU Γ fun i => (ν i).size :=
+    PolyU.of_bd frame.shape.shape_size ((hd.bd.mul frame.bd_cols).of_le fun i => by
+      rw [Shape.size]
+      simpa using (Finset.univ : Finset (Fin (d i))).sum_le_card_nsmul _ _ (fun a _ => (ν i).le_cols a))
+  have b := writtenIntegralMetricScale_poly hn hd hx
+  have σ := b.rat_natCast.rat_pow hSize
+  have s := hr.toPoly.rat_natCast.rat_mul σ
+  have H := writtenWeylMetric_poly hn hd frame hT hx.snd
+  let en := PolyEnum.fin hn
+  let er := PolyEnum.fin hr
+  exact (scaledWrittenForm_poly en er σ H).mk ((scaledWrittenForm_poly en er s H).mk s)
+
+variable {p n d r : ℕ} [Fact p.Prime] {K : Type} [Field K] [NumberField K]
+    [IsCyclotomicExtension {p} ℚ K] {ζ : K} {F : IntermediateField ℚ K}
+    {θ : Basis (Fin n) ℚ F} {A : Fin n → Finset (ZMod p)} [IsTotallyReal F]
+
+set_option maxHeartbeats 1300000 in
+/-- The initial triple satisfies the actual Weyl lattice majorization
+predicate on every shape, with the form and comparison decoded from the
+written pseudo-basis. -/
+theorem writtenInitialWeylMajorant_spec (hz : IsPrimitiveRoot ζ p) (pres : IsPeriodPresentation ζ F θ A)
+    (size : ∀ i, (A i).card = finrank F K)
+    (x : WrittenLattice n d) (U : LatData F (Fin d)) (hx : IsEncodingOf θ x U.lat)
+    (v₀ : Place F) (ν : Shape d) (e : Fin r ≃ SST ν) :
+    let T := periodMultiplicationTable p (fun i => (A i).image ZMod.val)
+    let out := writtenInitialWeylMajorant T x ν e
+    (U.weylN ν).IsMajorized ⟨decodeTableauForm θ e out.1, decodeTableauForm θ e out.2.1, out.2.2⟩ := by
+  let T := periodMultiplicationTable p (fun i => (A i).image ZMod.val)
+  let H := writtenWeylMetric T x.2 ν e
+  let b := writtenIntegralMetricScale x
+  let σ : ℚ := (b : ℚ) ^ ν.size
+  let s : ℚ := (r : ℚ) * σ
+  let S := U.weylN ν
+  have metric : H.map θ.equivFun.symm = S.T.submatrix e e := by
+    have h := writtenWeylMetric_eq hz pres size x.2 ν e
+    dsimp only at h
+    rw [writtenLatDataMetric_eq x U hx v₀] at h
+    exact h
+  have readScaled (c : ℚ) : decodeTableauForm θ e (c • H) = ((c : F) • S.T) := by
+    apply Matrix.ext
+    intro i j
+    have h := congrFun₂ metric (e.symm i) (e.symm j)
+    simp only [Matrix.map_apply, Matrix.submatrix_apply, Equiv.apply_symm_apply] at h
+    change θ.equivFun.symm (c • H (e.symm i) (e.symm j)) = (c : F) • S.T i j
+    rw [map_smul, ← Rat.cast_smul_eq_qsmul F, h]
+  obtain ⟨bpos, initial⟩ := writtenIntegralMetricScale_spec hz pres x U hx v₀
+  have rEq : Fintype.card (SST ν) = r := by simpa using (Fintype.card_congr e).symm
+  have rPos : 0 < r := rEq ▸ Fintype.card_pos_iff.2 ⟨ssTop ν⟩
+  have φ_eq : ssForm ν ((b : F) • U.T) = ((σ : F) • S.T) := by
+    rw [ssForm_smul]
+    simp only [σ, Rat.cast_pow, Rat.cast_natCast]
+    rfl
+  have hφ : S.IsIntegralForm ((σ : F) • S.T) := φ_eq ▸ U.isIntegralForm_ssForm initial ν
+  have sPos : 0 < s := by dsimp [s, σ]; positivity
+  have scale : (σ : ℝ) * Fintype.card (SST ν) ≤ s := by rw [rEq]; simp [s, mul_comm]
+  change S.IsMajorized ⟨decodeTableauForm θ e (σ • H), decodeTableauForm θ e (s • H),s⟩
+  rw [readScaled, readScaled]
+  apply NLat.IsMajorized.ofForm hφ (x := (σ : ℝ)) _ scale sPos
+  intro v
+  rw [QL.map_ratCast_smul]
+
+end PrimeFiltration.OneField
