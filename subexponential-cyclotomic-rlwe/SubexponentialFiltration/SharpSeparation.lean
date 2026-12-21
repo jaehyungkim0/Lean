@@ -247,7 +247,7 @@ theorem gammaD_separation_prob_lt {d : ℕ} (hd : 1 ≤ d) :
     _ < 16 * (1 / 256) := by linarith
     _ = 1 / 16 := by norm_num
 
-/-- Three-branch modulus parameter checks from eq. (1) of Theorem 1 (`SubexpModulusCond`). -/
+/-- Three-branch modulus parameter checks from eq. (6) of Theorem 1 (`SubexpModulusCond`). -/
 theorem subexp_param_checks {M d H q : ℕ} (hM : 3 ≤ M) (hd : 1 ≤ d) (hdm : d ≤ M.totient)
     (hH : 1 ≤ H) (hq : SubexpModulusCond M d H q) :
     d + 1 ≤ q ∧

@@ -195,7 +195,7 @@ private theorem ofReal_subexp_prob (x : ℝ) (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
 
 /-- **Theorem 1 (`thm:main`, `attack.tex`)**: Two-sample scalar Ring-LWE recovery over any
 cyclotomic subfield `F = ℚ(ζ_M)^G` under the sharp three-branch modulus condition
-`SubexpModulusCond M d H q` (eq. (1)) and specified integral basis `IsSpecifiedBasis`.
+`SubexpModulusCond M d H q` (eq. (6)) and specified integral basis `IsSpecifiedBasis`.
 A single uniform quantum program runs in worst-case time
 `exp (C * sqrt (n * log (2 * n))) * (1 + B) ^ E` and simultaneous space
 `exp (C * log (2 * n) ^ 2) * (1 + B) ^ E` (where `n = φ(M)` and `B` is the input bit-size),
@@ -269,7 +269,7 @@ theorem subexpRLWE_theorem1 :
   rw [← ofReal_subexp_prob ((d : ℝ) / q) (by positivity) hdq_le] at hprob
   exact ⟨T, W, fun ω => ⟨(hrun (inst ω)).1, hT ω, hW ω, hHalts ω⟩, hprob⟩
 
-/-! ## Explicit Branch Corollaries (Cases 1–3 of eq. (1)) -/
+/-! ## Explicit Branch Corollaries (Cases 1–3 of eq. (6)) -/
 
 /-- **Theorem 1, Case 1 (Power-of-two full cyclotomic field)**:
 `F = K = ℚ(ζ_M)` with `M = 2^k ≥ 4`, power integral basis `1, ζ, ..., ζ^{n-1}`,

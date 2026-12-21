@@ -4,8 +4,7 @@ namespace PrimeFiltration
 
 open QL QL.P01 NumberField
 
-/-- The ordered period cells describe an integral basis of the intermediate
-field. Requiring the basis explicitly rules out vacuous presentation premises. -/
+/-- The ordered period cells describe an integral basis of the intermediate field. -/
 def IsPrimePowerPeriodPresentation {m n : ℕ} {K : Type} [Field K] [NumberField K]
     (ζ : K) (F : IntermediateField ℚ K) (θ : Module.Basis (Fin n) ℚ F)
     (cells : Fin n → Finset (ZMod m)) : Prop :=

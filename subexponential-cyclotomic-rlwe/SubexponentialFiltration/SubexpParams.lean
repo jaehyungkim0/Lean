@@ -59,7 +59,7 @@ theorem two_fifty_six_le_gammaD_pow {d : ℕ} (hd : 1 ≤ d) : 256 ≤ (gammaD d
   exact le_trans (by decide : 256 ≤ 2 ^ 8)
     (Nat.pow_le_pow_right (by decide) (eight_le_mul_ceil_div hd))
 
-/-- The three-branch mean-square error energy cap `U` from Lemma 1 and eq. (1):
+/-- The three-branch mean-square error energy cap `U` from Lemma 1 and Section 3:
 - `F = K`, `M` power of two: `n H^2` (where `n = φ(M)`),
 - `F = K`, `M` not power of two: `M H^2`,
 - `F ⊂neq K`: `M n d H^2`. -/
@@ -74,7 +74,7 @@ power of two, and `M` in all other cases. -/
 def subexpDiscrCap (M d : ℕ) : ℕ :=
   if d = M.totient ∧ isPow2Nat M = true then M.totient else M
 
-/-- The three-branch modulus condition (eq. (1) of Theorem 1):
+/-- The three-branch modulus condition (eq. (6) of Theorem 1):
 - `F = K`, `M` power of two: `q ≥ max {8 γ_n^2 n H^2, 4 n^2}`,
 - `F = K` otherwise: `q ≥ max {8 γ_n^2 M H^2, 4 M^2}`,
 - `F ⊂neq K`: `q ≥ max {8 γ_d^2 M n d H^2, 4 M^2}`. -/

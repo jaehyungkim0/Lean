@@ -8,7 +8,7 @@ import PrimeFiltration.MainRLWETheorem
 #check PrimeFiltration.smoothTotientFiltration
 #check PrimeFiltration.smoothDegreeFiltration_explicit_within
 
--- Fixed Theorem 3 & Remark 1 (with liveness)
+-- Theorem 3 & Remark 1 (Certified two-filtration recovery)
 #check PrimeFiltration.certifiedRecovery
 #check PrimeFiltration.certifiedRecovery_degree
 #check PrimeFiltration.certifiedRecovery_originalSamples

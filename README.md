@@ -7,7 +7,7 @@ Each paper lives in its own self-contained subdirectory with a pinned Lean toolc
 ## Projects
 
 1. **[`smooth-cyclotomic-rlwe/`](smooth-cyclotomic-rlwe/)** — *Quasi-polynomial Quantum Attack on RLWE over Subfields of Smooth-Degree Cyclotomic Fields*  
-   End-to-end Lean 4.34.1 formalization of the exact canonical $\mathcal{O}_F$-module filtration over arbitrary cyclotomic subfields (Theorem 2), the certified two-filtration recovery pipeline with soundness and liveness/completeness (Theorem 3, Remark 1), scalar module isolation and public-determinant concentration (Lemmas 19–20), and both the one-filtration and certified two-filtration scalar Ring-LWE recovery theorems (Theorem 1, Corollaries 1–3, plus intrinsic-degree strengthenings).  
+   End-to-end Lean 4.34.1 formalization of the exact canonical $\mathcal{O}_F$-module filtration over arbitrary cyclotomic subfields (Theorem 2), the certified two-filtration recovery pipeline (Theorem 3, Remark 1), scalar module isolation and public-determinant concentration (Lemmas 19–20), the one-filtration and certified two-filtration scalar Ring-LWE recovery theorems (Theorem 1, Corollaries 1–3), and the intrinsic-degree refinement (Theorem 4, Remark 5).  
    See [`smooth-cyclotomic-rlwe/README.md`](smooth-cyclotomic-rlwe/README.md) for the full theorem mapping, trusted-definition audit guide, and build/verification instructions.
 
 2. **[`subexponential-cyclotomic-rlwe/`](subexponential-cyclotomic-rlwe/)** — *A Subexponential Quantum Attack on RLWE over Arbitrary Cyclotomic Fields*  

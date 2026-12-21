@@ -54,8 +54,7 @@ theorem periodPresentation_not_cosine {p n : ℕ} [hp : Fact p.Prime] [NeZero n]
 /-- Bounded, zero-error trial form of the fixed-rank filtration target.
 `SolvesWithZeroError` requires a good answer with probability at least 1/2
 and allows an explicit failure. Repeating such bounded trials gives expected
-time within a constant factor. One program must serve all ranks and primes.
-Each field must admit a presentation; it cannot be omitted by an empty premise. -/
+time within a constant factor. One program must serve all ranks and primes. -/
 def SmoothPrimeFiltration : Prop :=
   ∃ (program : Crypto.Prog Empty Empty) (precisionExponent : ℕ), ∀ k : ℕ, ∃ C : ℕ,
     ∀ (p : ℕ) [Fact p.Prime], 2 < p →
