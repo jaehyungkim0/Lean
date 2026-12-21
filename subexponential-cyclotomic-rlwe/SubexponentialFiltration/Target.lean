@@ -32,7 +32,7 @@ def ExactCanonicalFiltrationAt (k : ℕ) : Prop :=
         (Real.exp (C * Real.log (2 * n) ^ 2) * (1 + B) ^ e)
         (IsFiltrationInBasis U basis)
 
-/-- Theorem 1, using the prior project's ambient power-basis input format and
+/-- Theorem 2, using the prior project's ambient power-basis input format and
 integer coordinate output format. The supplied encoding uses 64-bit words. -/
 def ExactCanonicalFiltration : Prop :=
   ∀ k : ℕ, 1 ≤ k → ExactCanonicalFiltrationAt k

@@ -1,7 +1,7 @@
 import SubexponentialFiltration.ErrorEnergy
 import SubexponentialFiltration.SharpSeparation
 import SubexponentialFiltration.SubexpRLWECompile
-import SubexponentialFiltration.PaperTheorems
+import SubexponentialFiltration.Complete
 
 namespace SubexponentialFiltration
 

@@ -36,14 +36,12 @@ unsafe def main : IO Unit := do
     `SubexponentialFiltration.subexpRLWE_theorem1_pow2,
     `SubexponentialFiltration.subexpRLWE_theorem1_full,
     `SubexponentialFiltration.subexpRLWE_theorem1_subfield,
+    `SubexponentialFiltration.subexpRLWE_instance_recovery,
     `SubexponentialFiltration.exactCanonicalFiltration,
-    `SubexponentialFiltration.theorem3_formRoutine,
-    `SubexponentialFiltration.proposition1_gainStep,
-    `SubexponentialFiltration.proposition2_packedPlaneOracle,
-    `SubexponentialFiltration.proposition2_fullPlaneOracle,
     `SubexponentialFiltration.exists_specifiedBasis,
     `SubexponentialFiltration.lemma1_errorEnergy,
-    `SubexponentialFiltration.lemma12_separation
+    `SubexponentialFiltration.lemma12_separation,
+    `SubexponentialFiltration.subexp_good_event_bounds
   ]
   Lean.withImportModules #[{module := `SubexponentialFiltration.MainRLWETheorem}] {} fun env => do
     let proofClosure ← declarationClosure env targets

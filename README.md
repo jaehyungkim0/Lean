@@ -11,7 +11,7 @@ Each paper lives in its own self-contained subdirectory with a pinned Lean toolc
    See [`smooth-cyclotomic-rlwe/README.md`](smooth-cyclotomic-rlwe/README.md) for the full theorem mapping, trusted-definition audit guide, and build/verification instructions.
 
 2. **[`subexponential-cyclotomic-rlwe/`](subexponential-cyclotomic-rlwe/)** — *A Subexponential Quantum Attack on RLWE over Arbitrary Cyclotomic Fields*  
-   End-to-end Lean 4.34.1 formalization removing the degree-smoothness restriction: covers the main two-sample scalar Ring-LWE recovery theorem across all three modulus regimes with subexponential worst-case running time and separate quasi-polynomial simultaneous qubit bounds (Theorem 1), exact canonical $\mathcal{O}_F$-module filtration at fixed rank (Theorem 2), the promised-form recursion and complete plane oracle (Theorem 3, Propositions 1–2), mean-square coefficient bounds and specified integral basis construction (Lemma 1), and the sharp random graph-lattice separation estimate (Lemma 12).  
+   End-to-end Lean 4.34.1 formalization removing the degree-smoothness restriction: covers the main two-sample scalar Ring-LWE recovery theorem across all three modulus regimes with subexponential worst-case running time and separate quasi-polynomial simultaneous qubit bounds (Theorem 1), exact canonical $\mathcal{O}_F$-module filtration at fixed rank (Theorem 2), mean-square coefficient bounds and specified integral basis construction (Lemma 1), and the sharp random graph-lattice separation estimate (Lemma 12).  
    See [`subexponential-cyclotomic-rlwe/README.md`](subexponential-cyclotomic-rlwe/README.md) for the full theorem mapping, trusted-definition audit guide, and build/verification instructions.
 
 ## Conventions

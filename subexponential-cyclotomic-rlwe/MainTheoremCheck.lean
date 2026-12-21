@@ -9,15 +9,6 @@ import SubexponentialFiltration
 
 -- Theorem 2 (Exact canonical filtration at fixed rank)
 #check SubexponentialFiltration.exactCanonicalFiltration
-#check SubexponentialFiltration.theorem2_exactCanonicalFiltration
-
--- Theorem 3 & Propositions 1–2 (Promised form routine, gain step, complete plane oracle)
-#check SubexponentialFiltration.theorem3_formRoutine
-#check SubexponentialFiltration.scheduledPlaneEvents_tradeoff
-#check SubexponentialFiltration.scheduledPlaneFactor_poly
-#check SubexponentialFiltration.proposition1_gainStep
-#check SubexponentialFiltration.proposition2_packedPlaneOracle
-#check SubexponentialFiltration.proposition2_fullPlaneOracle
 
 -- Lemma 1 (Mean-square coefficient bounds & specified integral basis existence)
 #check SubexponentialFiltration.exists_specifiedBasis
@@ -41,10 +32,6 @@ import SubexponentialFiltration
 #print axioms SubexponentialFiltration.subexpRLWE_theorem1_subfield
 #print axioms SubexponentialFiltration.subexpRLWE_instance_recovery
 #print axioms SubexponentialFiltration.exactCanonicalFiltration
-#print axioms SubexponentialFiltration.theorem3_formRoutine
-#print axioms SubexponentialFiltration.proposition1_gainStep
-#print axioms SubexponentialFiltration.proposition2_packedPlaneOracle
-#print axioms SubexponentialFiltration.proposition2_fullPlaneOracle
 #print axioms SubexponentialFiltration.exists_specifiedBasis
 #print axioms SubexponentialFiltration.lemma1_errorEnergy
 #print axioms SubexponentialFiltration.lemma12_separation
